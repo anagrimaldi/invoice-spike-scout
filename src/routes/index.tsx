@@ -112,8 +112,14 @@ function Index() {
 
   const onFile = (file: File | undefined) => {
     if (!file) return;
-    if (!(ACCEPT as readonly string[]).includes(file.type)) return toast.error("Sube un PDF o una imagen (JPG, PNG o WebP).");
-    if (file.size > 10 * 1024 * 1024) return toast.error("El archivo pesa más de 10 MB.");
+    if (!(ACCEPT as readonly string[]).includes(file.type)) {
+      toast.error("Sube un PDF o una imagen (JPG, PNG o WebP).");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("El archivo pesa más de 10 MB.");
+      return;
+    }
     setFileName(file.name);
     read.mutate(file);
   };

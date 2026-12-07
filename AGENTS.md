@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Invoice data is read/written only via server functions using supabaseAdmin (no sign-in, tables have RLS with no public policies). Why: no user accounts were requested.
+- Price comparison logic lives in src/lib/compare.ts with tests in src/test/compare.test.ts. Why: keeps the 5% rule testable.
